@@ -1,0 +1,19 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            FX One-Touch Option
+Counterparty:       Example Bank International plc
+Currency Pair:      EUR/USD
+Trade Date:         21 September 2026
+Expiry:             21 March 2027 (6 months)
+
+Notional / Payout:  USD 5,000,000 fixed payout
+Spot Reference:     1.0850 (at trade)
+
+Payoff:             The option pays the fixed payout of USD 5,000,000 if, at ANY time from trade
+                    until Expiry, the EUR/USD spot rate trades at or above the Touch Barrier.
+                    If the barrier is never touched, the option expires worthless.
+
+Touch Barrier:      1.1500 (up)
+Barrier Monitoring: Continuous, during standard FX market hours.
+Payout Timing:      At Expiry.
+Settlement:         Cash (USD).

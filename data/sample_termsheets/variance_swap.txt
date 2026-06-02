@@ -1,0 +1,21 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            Variance Swap
+Counterparty:       Example Bank International plc
+Currency:           EUR
+Trade Date:         03 September 2026
+Observation Start:  07 September 2026
+Maturity Date:      07 September 2027 (1 year)
+
+Underlying:         Example 50 Equity Index
+
+Payoff:             At maturity, the Buyer receives Vega Notional x (Realised Variance - Variance
+                    Strike) / (2 x Volatility Strike), settled in cash. Realised Variance is the
+                    annualised sum of squared daily log-returns of the Index over the observation
+                    period, using the standard 252 business-day convention.
+
+Volatility Strike:  18.0%
+Vega Notional:      EUR 50,000 per volatility point
+Cap:                Realised volatility capped at 2.5 x Volatility Strike.
+Observation:        Daily closing levels.
+Settlement:         Cash at Maturity.

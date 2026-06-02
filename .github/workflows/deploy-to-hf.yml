@@ -1,0 +1,24 @@
+name: Deploy to Hugging Face Space
+
+# GitHub is the source of truth; this mirrors main to the HF Space on every push.
+# Requires a repo secret HF_TOKEN with write access to the mb-quant-ai org Space.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history so the push is a clean mirror
+
+      - name: Push to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          git push --force \
+            "https://martindeburca:${HF_TOKEN}@huggingface.co/spaces/mb-quant-ai/termsheet-risk-agent" \
+            HEAD:main

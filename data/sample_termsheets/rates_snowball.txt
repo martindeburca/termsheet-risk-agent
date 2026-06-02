@@ -1,0 +1,23 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            Callable Snowball Note (rates)
+Issuer:             Example Bank International plc
+Currency:           USD
+Denomination:       USD 100,000 per note
+Trade Date:         06 October 2026
+Maturity Date:      06 October 2036 (10 years)
+
+Reference Rate:     USD SOFR (compounded, set quarterly)
+
+Coupon:             Path-dependent "snowball" coupon, paid quarterly:
+                      Coupon(n) = max(0, Previous Coupon + Spread - SOFR(n))
+                    with Spread = 5.50% per annum and an initial first coupon of 6.00% per annum.
+                    Each period's coupon builds on the previous one (the snowball), so the payoff
+                    depends on the entire path of the reference rate.
+
+Issuer Call:        The Issuer may redeem the note at par on any quarterly coupon date from year 2
+                    onwards (Bermudan call), on 5 business days' notice.
+
+Redemption:         100% of denomination at Maturity if not called.
+Settlement:         Cash.
+Day Count:          Act/360, quarterly.

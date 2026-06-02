@@ -6,3 +6,6 @@
 {"file": "equity_cliquet.txt", "product_keywords": ["cliquet", "ratchet"], "acceptable_models": ["stochastic_vol_heston", "local_stochastic_vol"], "risk_keywords": ["forward skew", "vol-of-vol", "gap"]}
 {"file": "convertible_bond.txt", "product_keywords": ["convertible"], "acceptable_models": ["convertible_bond"], "risk_keywords": ["credit", "equity", "conversion"]}
 {"file": "credit_linked_note.txt", "product_keywords": ["credit-linked", "credit linked", "first-to-default", "first to default"], "acceptable_models": ["credit_intensity_copula"], "risk_keywords": ["correlation", "recovery", "default"]}
+{"file": "variance_swap.txt", "product_keywords": ["variance swap", "variance"], "acceptable_models": ["jump_diffusion", "stochastic_vol_heston", "local_stochastic_vol"], "risk_keywords": ["jump", "smile", "vol-of-vol"]}
+{"file": "fx_one_touch.txt", "product_keywords": ["one-touch", "one touch"], "acceptable_models": ["local_stochastic_vol", "sabr", "stochastic_vol_heston", "jump_diffusion"], "risk_keywords": ["gap", "smile", "barrier"]}
+{"file": "rates_snowball.txt", "product_keywords": ["snowball", "range accrual", "callable"], "acceptable_models": ["libor_market_model", "multi_factor_rates", "lgm_hull_white"], "risk_keywords": ["correlation", "smile", "exercise"]}
