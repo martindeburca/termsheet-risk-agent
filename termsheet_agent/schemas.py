@@ -24,6 +24,11 @@ class PricingModel(str, Enum):
     lgm_hull_white = "lgm_hull_white"
     multi_factor_rates = "multi_factor_rates"
     multi_asset_correlation = "multi_asset_correlation"
+    jump_diffusion = "jump_diffusion"
+    sabr = "sabr"
+    libor_market_model = "libor_market_model"
+    credit_intensity_copula = "credit_intensity_copula"
+    convertible_bond = "convertible_bond"
     other = "other"
 
 

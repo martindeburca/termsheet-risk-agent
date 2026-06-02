@@ -1,0 +1,21 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            First-to-Default Credit-Linked Note
+Issuer:             Example Bank International plc
+Currency:           USD
+Denomination:       USD 1,000,000 per note
+Trade Date:         12 August 2026
+Maturity Date:      12 August 2031 (5 years)
+
+Reference Basket:   Three reference entities — Reference Corp A, Reference Corp B, Reference Corp C.
+
+Coupon:             SOFR + 4.20% per annum, paid quarterly, while no Credit Event has occurred.
+
+Credit Event:       Upon the FIRST Credit Event (bankruptcy, failure to pay, restructuring) among
+                    any of the three reference entities, the note terminates early and the holder
+                    receives the Recovery Amount: Denomination x recovery rate of the defaulted
+                    entity (determined by ISDA auction). No further coupons are paid.
+
+Redemption:         100% of denomination at Maturity if no Credit Event occurs.
+Settlement:         Cash.
+Day Count:          Act/360.

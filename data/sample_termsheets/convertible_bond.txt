@@ -1,0 +1,25 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            Convertible Bond
+Issuer:             Example Technologies plc
+Currency:           EUR
+Denomination:       EUR 100,000 per bond
+Issue Date:         01 July 2026
+Maturity Date:      01 July 2033 (7 years)
+
+Coupon:             1.50% per annum, paid semi-annually.
+Underlying:         Example Technologies plc ordinary shares
+
+Conversion:         The holder may convert each bond into ordinary shares at a Conversion Price of
+                    EUR 62.50 (Conversion Ratio = Denomination / Conversion Price) at any time
+                    after the first year until maturity.
+
+Issuer Call:        From year 3, the Issuer may redeem at par plus accrued if the share price
+                    closes above 130% of the Conversion Price on 20 of any 30 consecutive trading
+                    days (soft-call trigger).
+
+Investor Put:       The holder may put the bond at par on the 4th anniversary.
+
+Redemption:         100% of denomination at Maturity if not converted, subject to issuer credit.
+Ranking:            Senior unsecured.
+Settlement:         Physical (shares) on conversion; cash at maturity.

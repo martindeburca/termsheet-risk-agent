@@ -22,6 +22,15 @@ Given the extracted term-sheet economics, determine:
     * Single-callable / Bermudan rates products typically need a one-factor short-rate model
       (LGM / Hull-White); spread or multi-curve products need a multi-factor rates model.
     * Multi-underlying payoffs need a model carrying correlation.
+    * Forward-starting / cliquet / ratchet payoffs are forward-skew sensitive — use stochastic or
+      local-stochastic volatility.
+    * Products with material gap/jump risk or a steep short-dated smile (short-dated barriers,
+      FX one-touch / digitals) may need a jump-diffusion / Lévy model, or SABR for the FX/rates smile.
+    * Path-dependent, multi-callable RATES exotics (callable range accruals, snowballs, rates TARNs)
+      need a LIBOR market model (libor_market_model); single-callable rates products stay with LGM/Hull-White.
+    * Credit-linked notes and basket / first-to-default products need a reduced-form intensity model
+      with a default copula (credit_intensity_copula).
+    * Convertible bonds need a coupled equity-credit model (convertible_bond).
 - alternative_models: other defensible choices.
 - rationale: 2-4 sentences justifying the mapping, referencing the specific product features.
 - confidence: 0-1.

@@ -32,3 +32,48 @@ Pay a constant-maturity-swap rate or the spread between two CMS rates. CMS carri
 adjustment sensitive to the swaption smile; CMS-spread value is dominated by the correlation
 between the two CMS rates and needs a multi-factor rates model. Risks: CMS convexity / rates
 smile risk, rate–rate correlation risk, and basis risk.
+
+## Cliquet / ratchet notes
+Pay the sum of a series of forward-starting periodic returns on an index, each typically capped
+and/or floored (a "ratchet"). Because each period's option starts in the future, the payoff is
+driven by the FORWARD smile, not just today's terminal smile — local volatility flattens the
+forward smile and misprices them, so stochastic or local-stochastic volatility is required. Risks:
+forward-skew risk, vol-of-vol / spot–vol correlation, gap risk on the local caps/floors, and
+dividend risk over the life.
+
+## Variance and volatility swaps
+Pay the difference between realised variance (or volatility) and a strike. A variance swap is
+replicable from a static strip of options across strikes, so it is extremely sensitive to the full
+smile and to the wings; a volatility swap additionally carries a convexity (vol-of-vol) adjustment.
+Jumps bias realised variance upward. Risks: smile/wing risk and the cost of the replication strip,
+vol-of-vol (volatility swaps), jump/gap risk, and discrete-sampling vs continuous-monitoring bias.
+
+## FX one-touch / double-no-touch (FX exotics)
+Pay a fixed amount if (one-touch) or only if not (double-no-touch) the FX rate touches a barrier
+over the life. Highly sensitive to the FX volatility smile at and beyond the barrier and to gap
+risk through it; the FX smile is usually captured with SABR or a local-stochastic-vol model.
+Risks: smile/skew risk near the barrier, gap/jump risk, spot–vol correlation, and for cross/quanto
+variants FX–FX and FX–rates correlation.
+
+## Callable range accrual / snowball notes (rates)
+Accrue a coupon for each day a reference rate stays inside a range (range accrual), with the issuer
+holding a Bermudan call (and "snowballs" adding a path-dependent coupon that builds on the previous
+coupon). These are path-dependent AND multi-callable on the curve, so a LIBOR market model
+(LMM/BGM) is typically required rather than a one-factor short-rate model. Risks: forward-rate
+correlation risk, rates-smile/skew risk (digitals in the accrual), mean-reversion / exercise-boundary
+risk, and calibration-basket dependence.
+
+## Credit-linked notes & first-to-default baskets
+A credit-linked note (CLN) embeds a sold credit-default position: the investor receives an enhanced
+coupon and loses principal (less recovery) if a reference name defaults. A first-to-default basket
+pays out on the first of several names to default. Single-name versions need a reduced-form hazard
+-rate model calibrated to CDS; baskets need a default copula. Risks: default-correlation risk
+(baskets are highly correlation-sensitive), recovery-rate risk, CDS-curve / spread risk, and
+wrong-way risk if the note issuer and reference are related.
+
+## Convertible bonds
+A corporate bond with an embedded equity conversion option, often with issuer call / investor put.
+Priced on a coupled equity-credit framework (PDE/lattice on the share price with a credit
+component). Risks: equity–credit correlation (spread widens as the share falls), issuer credit /
+default risk, equity-volatility smile and forward vol for the conversion option, rates and dividend
+risk over a long life, and soft-call path dependence.

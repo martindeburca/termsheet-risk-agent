@@ -1,0 +1,23 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            Capped Cliquet (Ratchet) Note
+Issuer:             Example Bank International plc
+Currency:           USD
+Denomination:       USD 1,000 per note
+Trade Date:         18 June 2026
+Maturity Date:      18 June 2031 (5 years)
+
+Underlying:         Example 500 Equity Index
+
+Payoff:             At maturity the note pays 100% plus a participation in the SUM of annual
+                    forward-starting index returns. For each of the 5 annual periods, the period
+                    return is the index performance from the start to the end of that period,
+                    individually CAPPED at +8% and FLOORED at -3% (a local cap and floor that
+                    "ratchet" each year). The final coupon is the sum of the five capped/floored
+                    period returns, floored at 0% overall.
+
+Local Cap:          +8.00% per annual period
+Local Floor:        -3.00% per annual period
+Global Floor:       0.00%
+Settlement:         Cash.
+Day Count:          30/360.
