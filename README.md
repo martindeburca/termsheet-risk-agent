@@ -67,12 +67,9 @@ spaces/                      Hugging Face Spaces deployment files
 ## Configuration
 
 All via environment / `.env` (see `.env.example`): `LLM_PROVIDER` (`anthropic` | `openai`),
-`ANTHROPIC_MODEL` / `OPENAI_MODEL`, `EMBEDDING_MODEL`, `CHROMA_DIR`, `RAG_TOP_K`.
-
-The UI also has an optional **"Use your own API key"** panel: a visitor can paste their own
-Anthropic/OpenAI key, which is used for that single request only and is never logged or
-persisted. Leave it blank to use the host's configured key. This makes a public deployment
-safe to share without billing every visitor's run to the host's key.
+`ANTHROPIC_MODEL` / `OPENAI_MODEL`, `EMBEDDING_MODEL`, `CHROMA_DIR`, `RAG_TOP_K`. When deployed
+to a Space, the key is supplied as a Space **secret** (`ANTHROPIC_API_KEY`), read from the
+environment exactly like a local `.env`.
 
 ## Deploy
 

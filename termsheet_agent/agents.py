@@ -13,7 +13,7 @@ from agents import Agent, Runner, function_tool
 
 from .classify import classify_product
 from .extract import extract_termsheet
-from .llm import get_model, model_label, use_credentials
+from .llm import get_model, model_label
 from .rag import retrieve
 from .schemas import (
     CriticReview,
@@ -129,40 +129,21 @@ async def review(
 # --------------------------------------------------------------------------- #
 # Orchestration
 # --------------------------------------------------------------------------- #
-async def run_pipeline(
-    text: str,
-    *,
-    run_critic: bool = True,
-    provider: str | None = None,
-    api_key: str | None = None,
-) -> TermSheetReport:
-    """Run extract -> classify -> assess -> (critic) and return the assembled report.
-
-    If ``api_key`` is given, LLM calls use it (for ``provider``) for this request only,
-    overriding the configured environment credentials.
-    """
-    with use_credentials(provider, api_key):
-        term_sheet = await extract_termsheet(text)
-        classification = await classify_product(term_sheet)
-        assessment = await assess_risks(term_sheet, classification)
-        critic = await review(term_sheet, classification, assessment) if run_critic else None
-        return TermSheetReport(
-            term_sheet=term_sheet,
-            classification=classification,
-            risk_assessment=assessment,
-            critic_review=critic,
-            model_label=model_label(),
-        )
-
-
-def run_pipeline_sync(
-    text: str,
-    *,
-    run_critic: bool = True,
-    provider: str | None = None,
-    api_key: str | None = None,
-) -> TermSheetReport:
-    """Synchronous wrapper for use from the Gradio UI / scripts."""
-    return asyncio.run(
-        run_pipeline(text, run_critic=run_critic, provider=provider, api_key=api_key)
+async def run_pipeline(text: str, *, run_critic: bool = True) -> TermSheetReport:
+    """Run extract -> classify -> assess -> (critic) and return the assembled report."""
+    term_sheet = await extract_termsheet(text)
+    classification = await classify_product(term_sheet)
+    assessment = await assess_risks(term_sheet, classification)
+    critic = await review(term_sheet, classification, assessment) if run_critic else None
+    return TermSheetReport(
+        term_sheet=term_sheet,
+        classification=classification,
+        risk_assessment=assessment,
+        critic_review=critic,
+        model_label=model_label(),
     )
+
+
+def run_pipeline_sync(text: str, *, run_critic: bool = True) -> TermSheetReport:
+    """Synchronous wrapper for use from the Gradio UI / scripts."""
+    return asyncio.run(run_pipeline(text, run_critic=run_critic))

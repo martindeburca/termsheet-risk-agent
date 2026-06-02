@@ -38,24 +38,16 @@ def _resolve_input(text: str, file_obj) -> str:
     raise gr.Error("Provide a term sheet: paste text, upload a file, or load a sample.")
 
 
-def analyze(text: str, file_obj, run_critic: bool, provider: str, api_key: str):
+def analyze(text: str, file_obj, run_critic: bool):
     settings = get_settings()
-    api_key = (api_key or "").strip()
-
-    # Use the visitor's key if provided; otherwise fall back to the server's env key.
-    if not api_key and not settings.has_api_key():
+    if not settings.has_api_key():
         raise gr.Error(
-            "No API key available. Paste your own key above, or (for local use) set "
-            "ANTHROPIC_API_KEY / OPENAI_API_KEY in .env."
+            f"No API key for provider '{settings.provider}'. Set it in .env "
+            "(ANTHROPIC_API_KEY or OPENAI_API_KEY) before running."
         )
 
     raw = _resolve_input(text, file_obj)
-    report = run_pipeline_sync(
-        raw,
-        run_critic=run_critic,
-        provider=provider if api_key else None,
-        api_key=api_key or None,
-    )
+    report = run_pipeline_sync(raw, run_critic=run_critic)
     md = to_markdown(report)
 
     # Always offer a markdown download; offer a PDF too if pdflatex is available.
@@ -88,19 +80,6 @@ def build_ui() -> gr.Blocks:
                 text = gr.Textbox(label="…or paste term-sheet text", lines=14)
                 file_obj = gr.File(label="…or upload (.txt / .pdf)", file_types=[".txt", ".pdf"])
                 run_critic = gr.Checkbox(value=True, label="Run critic review")
-                with gr.Accordion("Use your own API key (optional)", open=False):
-                    provider = gr.Radio(
-                        choices=["anthropic", "openai"], value="anthropic", label="Provider"
-                    )
-                    api_key = gr.Textbox(
-                        label="API key",
-                        type="password",
-                        placeholder="sk-… (used only for this request, never stored)",
-                    )
-                    gr.Markdown(
-                        "_Leave blank to use the host's configured key. Keys you paste are used "
-                        "for that single request and are not logged or persisted._"
-                    )
                 go = gr.Button("Analyze", variant="primary")
             with gr.Column(scale=2):
                 report_md = gr.Markdown(label="Report")
@@ -111,7 +90,7 @@ def build_ui() -> gr.Blocks:
         sample.change(_load_sample, inputs=sample, outputs=text)
         go.click(
             analyze,
-            inputs=[text, file_obj, run_critic, provider, api_key],
+            inputs=[text, file_obj, run_critic],
             outputs=[report_md, report_json, downloads],
         )
 
