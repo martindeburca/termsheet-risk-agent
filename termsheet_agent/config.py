@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     chroma_dir: str = Field(default=".chroma", alias="CHROMA_DIR")
     rag_top_k: int = Field(default=4, alias="RAG_TOP_K")
 
+    # Deployment guardrails (used when the Space is public)
+    app_username: str = Field(default="guest", alias="APP_USERNAME")
+    app_password: str | None = Field(default=None, alias="APP_PASSWORD")
+    max_input_chars: int = Field(default=20000, alias="MAX_INPUT_CHARS")
+
     @property
     def chroma_path(self) -> Path:
         p = Path(self.chroma_dir)
@@ -53,6 +58,15 @@ class Settings(BaseSettings):
         if self.provider == "anthropic":
             return bool(self.anthropic_api_key)
         return bool(self.openai_api_key)
+
+    def gradio_auth(self) -> tuple[str, str] | None:
+        """Gradio ``launch(auth=...)`` credentials, or None when no password is set.
+
+        Set ``APP_PASSWORD`` (a Space secret) to require a login; ``APP_USERNAME`` defaults
+        to "guest". With no password the app is open (fine for a private / invite-only Space)."""
+        if self.app_password:
+            return (self.app_username, self.app_password)
+        return None
 
 
 @lru_cache(maxsize=1)

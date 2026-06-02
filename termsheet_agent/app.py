@@ -47,6 +47,11 @@ def analyze(text: str, file_obj, run_critic: bool):
         )
 
     raw = _resolve_input(text, file_obj)
+    if len(raw) > settings.max_input_chars:
+        raise gr.Error(
+            f"Input is too long ({len(raw):,} characters; limit {settings.max_input_chars:,}). "
+            "Please paste just the term sheet."
+        )
     report = run_pipeline_sync(raw, run_critic=run_critic)
     md = to_markdown(report)
 
@@ -98,7 +103,7 @@ def build_ui() -> gr.Blocks:
 
 
 def main() -> None:
-    build_ui().launch()
+    build_ui().launch(auth=get_settings().gradio_auth())
 
 
 if __name__ == "__main__":

@@ -5,8 +5,9 @@ imports the UI from the package and launches it. Run with the repo root as the w
 """
 
 from termsheet_agent.app import build_ui
+from termsheet_agent.config import get_settings
 
 demo = build_ui()
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(auth=get_settings().gradio_auth())

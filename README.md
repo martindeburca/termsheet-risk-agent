@@ -71,6 +71,11 @@ All via environment / `.env` (see `.env.example`): `LLM_PROVIDER` (`anthropic` |
 to a Space, the key is supplied as a Space **secret** (`ANTHROPIC_API_KEY`), read from the
 environment exactly like a local `.env`.
 
+**Public-deployment guardrails:** set `APP_PASSWORD` (a Space secret) to require a login on the app
+(`APP_USERNAME` defaults to `guest`); leave it unset for an open / private Space. `MAX_INPUT_CHARS`
+(default 20000) caps the term-sheet size accepted per request. Pair these with an Anthropic
+**Workspace spend limit** on the key for a cost-capped public deployment.
+
 ## Deploy
 
 See [`spaces/README.md`](spaces/README.md) for Hugging Face Spaces deployment.
