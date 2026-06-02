@@ -1,0 +1,18 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            Bermudan Callable Fixed-Rate Swap (cancellable swap)
+Counterparty:       Example Bank International plc
+Currency:           GBP
+Notional:           GBP 50,000,000
+Trade Date:         05 February 2026
+Effective Date:     07 February 2026
+Final Maturity:     07 February 2036 (10 years)
+
+Structure:          The Bank pays a fixed rate of 4.15% annually and receives SONIA compounded,
+                    on the Notional.
+
+Call Right:         The Bank may cancel the swap at no cost on any annual anniversary from year 2
+                    onwards (Bermudan exercise), on 5 business days' notice.
+
+Day Count:          Fixed leg 30/360; floating leg Act/365 compounded.
+Settlement:         Standard ISDA, cash.

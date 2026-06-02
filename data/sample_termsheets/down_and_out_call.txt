@@ -1,0 +1,20 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            Down-and-Out Call Option (single stock)
+Counterparty:       Example Bank International plc
+Currency:           USD
+Notional:           USD 10,000,000
+Trade Date:         02 April 2026
+Expiry:             02 April 2027 (1 year)
+
+Underlying:         Delta Corp ordinary shares (single underlying)
+
+Payoff:             European call on Delta Corp with Strike = 100% of the Initial Level, PROVIDED
+                    the Knock-out Barrier has not been breached. If the barrier is breached at any
+                    time, the option is extinguished and pays a fixed rebate.
+
+Knock-out Barrier:  75% of the Initial Level, monitored continuously over the life of the trade.
+Rebate:             0.50% of Notional, paid at expiry if knocked out.
+
+Settlement:         Cash settled on the underlying's official closing price at Expiry.
+Day Count:          Act/365.

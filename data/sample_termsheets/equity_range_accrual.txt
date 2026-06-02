@@ -1,0 +1,21 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            Equity Index Range Accrual Note
+Issuer:             Example Bank International plc
+Currency:           USD
+Denomination:       USD 1,000 per note
+Trade Date:         20 May 2026
+Maturity Date:      20 May 2029 (3 years)
+
+Underlying:         Example 500 Equity Index
+
+Coupon:             Maximum coupon of 9.00% per annum, accrued daily. The note accrues
+                    (Max Coupon / N) for each index business day on which the Index closes
+                    inside the Accrual Range, where N is the number of index business days
+                    in the period. No accrual on days the Index closes outside the range.
+
+Accrual Range:      80% to 115% of the Initial Level (inclusive), observed daily on the close.
+
+Redemption:         100% of denomination at Maturity (principal protected).
+Settlement:         Cash.
+Day Count:          Act/365.

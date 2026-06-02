@@ -1,0 +1,20 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            CMS Spread-Linked Note
+Issuer:             Example Bank International plc
+Currency:           EUR
+Denomination:       EUR 100,000 per note
+Trade Date:         10 January 2026
+Maturity Date:      10 January 2036 (10 years)
+
+Underlying Rates:   EUR CMS 10-year and EUR CMS 2-year (constant maturity swap rates)
+
+Coupon:             Annual coupon = Leverage x max(0, CMS10y - CMS2y), subject to a Cap and Floor.
+Leverage:           12x
+Floor:              0.00%
+Cap:                7.00% per annum
+Fixing:             CMS rates fixed in arrears two business days before each coupon date.
+
+Redemption:         100% of denomination at Maturity.
+Settlement:         Cash.
+Day Count:          30/360, annual.

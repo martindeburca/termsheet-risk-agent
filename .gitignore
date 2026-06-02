@@ -1,0 +1,20 @@
+# Private / commercial — never commit
+private/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Local stores / vector indexes
+*.sqlite3
+.chroma/
+chroma_db/
+data/index/
+
+# Generated report artifacts (binary; regenerate via report.to_pdf / the app)
+data/sample_report.pdf
+
+# OS / editor
+.DS_Store

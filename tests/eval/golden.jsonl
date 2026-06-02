@@ -1,0 +1,5 @@
+{"file": "autocallable_worstof.txt", "product_keywords": ["autocall", "worst"], "acceptable_models": ["local_stochastic_vol", "stochastic_vol_heston", "multi_asset_correlation"], "risk_keywords": ["forward skew", "vol-of-vol", "correlation", "gap"]}
+{"file": "down_and_out_call.txt", "product_keywords": ["barrier", "knock-out", "knock out"], "acceptable_models": ["local_vol", "stochastic_vol_heston", "local_stochastic_vol"], "risk_keywords": ["gap", "jump", "smile", "monitoring"]}
+{"file": "cms_spread_note.txt", "product_keywords": ["cms", "spread"], "acceptable_models": ["multi_factor_rates"], "risk_keywords": ["correlation", "convexity", "basis"]}
+{"file": "bermudan_callable_swap.txt", "product_keywords": ["bermudan", "callable", "cancellable"], "acceptable_models": ["lgm_hull_white", "multi_factor_rates"], "risk_keywords": ["mean reversion", "decorrelation", "calibration"]}
+{"file": "equity_range_accrual.txt", "product_keywords": ["range accrual"], "acceptable_models": ["local_vol", "stochastic_vol_heston", "local_stochastic_vol"], "risk_keywords": ["digital", "smile", "fixing"]}

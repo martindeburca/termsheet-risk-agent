@@ -1,0 +1,26 @@
+INDICATIVE TERM SHEET — (SYNTHETIC, FOR DEMONSTRATION ONLY)
+
+Product:            Worst-of Autocallable Note
+Issuer:             Example Bank International plc
+Currency:           EUR
+Denomination:       EUR 1,000 per note
+Trade Date:         15 March 2026
+Issue Date:         22 March 2026
+Maturity Date:      22 March 2030 (4 years)
+
+Underlyings:        Basket of three shares — Alpha AG, Beta SA, Gamma NV (worst performer)
+
+Coupon:             6.40% per annum, paid quarterly, contingent on the Coupon Barrier.
+Coupon Barrier:     60% of the Initial Level of the worst-performing underlying (memory feature).
+
+Autocall:           Observed quarterly from month 6. The Note redeems early at 100% plus the
+                    contingent coupon if, on any Autocall Observation Date, the worst-performing
+                    underlying is at or above 100% of its Initial Level.
+
+Downside:           If not autocalled, at maturity the holder receives:
+                    - 100% if the worst performer is >= 60% of Initial Level (the Knock-in Barrier);
+                    - otherwise par reduced 1:1 with the worst performer's decline (European knock-in put).
+
+Knock-in Barrier:   60% of Initial Level, observed at maturity only.
+Settlement:         Cash.
+Day Count:          30/360.
